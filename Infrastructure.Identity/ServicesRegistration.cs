@@ -50,8 +50,8 @@ namespace Infrastructure.Identity
                 opt.DefaultSignInScheme = IdentityConstants.ApplicationScheme;
             }).AddCookie(IdentityConstants.ApplicationScheme, opt =>
             {
-                opt.ExpireTimeSpan = TimeSpan.FromMinutes(10);
-                opt.SlidingExpiration = true; //Las cookies expiran despues de 10 minutos de inactividad. Se redirecciona al usuario al login
+                opt.ExpireTimeSpan = TimeSpan.FromMinutes(15);
+                opt.SlidingExpiration = true; //Las cookies expiran despues de 15 minutos de inactividad. Se redirecciona al usuario al login
                 opt.LoginPath = "/Login";
                 opt.AccessDeniedPath = "/Login/AccessDenied";
             });
