@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Infrastructure.Identity.Entities;
 using Microsoft.AspNetCore.Identity;
+using Core.Domain.Enums;
 
 namespace Infrastructure.Identity.Seeds
 {

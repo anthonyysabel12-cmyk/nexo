@@ -1,0 +1,49 @@
+﻿@using Core.Application.ViewModels.Login
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div>
+    <h2>Login</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All"></div>
+    }
+
+    <form asp-controller="Login" asp-action="Index" method="post">
+        <div>
+            <label asp-for="UserName">Email</label><br />
+            <input asp-for="UserName" type="email" autocomplete="email" required />
+            <span asp-validation-for="UserName"></span>
+        </div>
+
+        <br />
+
+        <div>
+            <label asp-for="Password">Password</label><br />
+            <input asp-for="Password" type="password" autocomplete="current-password" required />
+            <span asp-validation-for="Password"></span>
+        </div>
+
+        <br />
+
+        <button type="submit">Log In</button>
+    </form>
+
+    <p>
+        Don't have an account? <a asp-controller="Login" asp-action="Register">Register here</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

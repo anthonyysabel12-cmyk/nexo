@@ -8,7 +8,7 @@ namespace Core.Application.DTOs.User
 {
     public class RegisterResponseDto
     {
-        public required string Id { get; set; }
+        public string Id { get; set; } = string.Empty;
         public required string Name { get; set; }
         public required string LastName { get; set; }
         public required string Email { get; set; }

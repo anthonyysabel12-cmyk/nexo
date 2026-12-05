@@ -1,0 +1,87 @@
+﻿@using Core.Application.ViewModels.Login
+@using Core.Domain.Enums
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div>
+    <h2>Create an Account</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All"></div>
+    }
+
+    <form asp-controller="Login" asp-action="Register" method="post">
+        <div>
+            <label asp-for="Name">First Name</label><br />
+            <input asp-for="Name" autocomplete="given-name" required />
+            <span asp-validation-for="Name"></span>
+        </div>
+
+        <br />
+
+        <div>
+            <label asp-for="LastName">Last Name</label><br />
+            <input asp-for="LastName" autocomplete="family-name" required />
+            <span asp-validation-for="LastName"></span>
+        </div>
+
+        <br />
+
+        <div>
+            <label asp-for="Email">Email</label><br />
+            <input asp-for="Email" type="email" autocomplete="email" required />
+            <span asp-validation-for="Email"></span>
+        </div>
+
+        <br />
+
+        <div>
+            <label asp-for="Phone">Phone</label><br />
+            <input asp-for="Phone" type="tel" autocomplete="tel" required />
+            <span asp-validation-for="Phone"></span>
+        </div>
+
+        <br />
+
+        <div>
+            <label asp-for="Role">Account Type</label><br />
+            <select asp-for="Role" required>
+                <option value="">-- Select an account type --</option>
+                <option value="@Roles.Client">@Roles.Client</option>
+                <option value="@Roles.Professional">@Roles.Professional</option>
+            </select>
+            <span asp-validation-for="Role"></span>
+        </div>
+
+        <br />
+
+        <div>
+            <label asp-for="Password">Password</label><br />
+            <input asp-for="Password" type="password" autocomplete="new-password" required />
+            <span asp-validation-for="Password"></span>
+        </div>
+
+        <br />
+
+        <div>
+            <label asp-for="ConfirmPassword">Confirm Password</label><br />
+            <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" required />
+            <span asp-validation-for="ConfirmPassword"></span>
+        </div>
+
+        <br />
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        Already have an account? <a asp-controller="Login" asp-action="Index">Log in here</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
