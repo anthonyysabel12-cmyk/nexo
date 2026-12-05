@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Infrastructure.Identity.Entities;
+﻿using Core.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
 namespace Infrastructure.Identity.Seeds

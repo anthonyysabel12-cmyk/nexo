@@ -22,7 +22,6 @@ namespace Infrastructure.Identity.Services
             LoginResponseDto response = new()
             {
                 Email = "",
-                Id = "",
                 LastName = "",
                 Name = "",
                 UserName = "",
@@ -77,7 +76,6 @@ namespace Infrastructure.Identity.Services
             RegisterResponseDto response = new()
             {
                 Email = "",
-                Id = "",
                 LastName = "",
                 Name = "",
                 UserName = "",
@@ -99,6 +97,7 @@ namespace Infrastructure.Identity.Services
                 LastName = registerUser.LastName,
                 Email = registerUser.Email,
                 UserName = registerUser.Email,
+                PhoneNumber = registerUser.Phone,
                 EmailConfirmed = true
             };
 
@@ -106,7 +105,17 @@ namespace Infrastructure.Identity.Services
 
             if (result.Succeeded)
             {
-                await _userManager.AddToRoleAsync(user, registerUser.Role);
+                var roleResult = await _userManager.AddToRoleAsync(user, registerUser.Role);
+                if (!roleResult.Succeeded)
+                {
+                    await _userManager.DeleteAsync(user);
+                    response.HasError = true;
+                    response.Errors.AddRange(roleResult.Errors.Select(s => s.Description));
+                    return response;
+                }
+
+                await _signInManager.SignInAsync(user, isPersistent: false);
+
                 var rolesList = await _userManager.GetRolesAsync(user);
 
                 response.Id = user.Id;
@@ -212,13 +221,12 @@ namespace Infrastructure.Identity.Services
             return response;
         }
 
-        public async Task<EditResponseDto> EditUser(RegisterUserDto registerUser, bool? isCreated = false)
+        public async Task<EditResponseDto> EditUser(EditUserDto editUser, bool? isCreated = false)
         {
             bool isNotCreated = !isCreated ?? false;
             EditResponseDto response = new()
             {
                 Email = "",
-                Id = "",
                 LastName = "",
                 Name = "",
                 UserName = "",
@@ -227,16 +235,16 @@ namespace Infrastructure.Identity.Services
             };
 
             var userWithSameUserName = await _userManager.Users
-                .FirstOrDefaultAsync(w => w.UserName == registerUser.Email && w.Id != registerUser.Id);
+                .FirstOrDefaultAsync(w => w.UserName == editUser.Email && w.Id != editUser.Id);
 
             if (userWithSameUserName != null)
             {
                 response.HasError = true;
-                response.Errors.Add($"El email {registerUser.Email} ya esta en el sistema");
+                response.Errors.Add($"El email {editUser.Email} ya esta en el sistema");
                 return response;
             }
 
-            var user = await _userManager.FindByIdAsync(registerUser.Id);
+            var user = await _userManager.FindByIdAsync(editUser.Id);
             if (user == null)
             {
                 response.HasError = true;
@@ -244,17 +252,17 @@ namespace Infrastructure.Identity.Services
                 return response;
             }
 
-            user.Name = registerUser.Name;
-            user.LastName = registerUser.LastName;
-            user.UserName = registerUser.Email;
-            user.Email = registerUser.Email;
+            user.Name = editUser.Name;
+            user.LastName = editUser.LastName;
+            user.UserName = editUser.Email;
+            user.Email = editUser.Email;
             user.EmailConfirmed = true;
-            user.PhoneNumber = registerUser.Phone;
+            user.PhoneNumber = editUser.Phone;
 
-            if (!string.IsNullOrWhiteSpace(registerUser.Password) && isNotCreated)
+            if (!string.IsNullOrWhiteSpace(editUser.Password) && isNotCreated)
             {
                 var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                var resultChange = await _userManager.ResetPasswordAsync(user, token, registerUser.Password);
+                var resultChange = await _userManager.ResetPasswordAsync(user, token, editUser.Password);
 
                 if (resultChange != null && !resultChange.Succeeded)
                 {
@@ -269,7 +277,7 @@ namespace Infrastructure.Identity.Services
             {
                 var rolesList = await _userManager.GetRolesAsync(user);
                 await _userManager.RemoveFromRolesAsync(user, rolesList.ToList());
-                await _userManager.AddToRoleAsync(user, registerUser.Role);
+                await _userManager.AddToRoleAsync(user, editUser.Role);
 
                 var updatedRolesList = await _userManager.GetRolesAsync(user);
 
