@@ -1,5 +1,6 @@
-using System.Threading.Tasks;
+using Core.Application;
 using Infrastructure.Identity;
+using Infrastructure.Persistence;
 namespace Web
 {
     public class Program
@@ -10,7 +11,9 @@ namespace Web
 
             builder.Services.AddControllersWithViews();
 
+            builder.Services.AddApplicationLayer();
             builder.Services.AddIdentityLayerIoc(builder.Configuration);
+            builder.Services.AddPersistenceLayerIoc(builder.Configuration);
             var app = builder.Build();
 
             await app.Services.RunIdentitySeedAsync();

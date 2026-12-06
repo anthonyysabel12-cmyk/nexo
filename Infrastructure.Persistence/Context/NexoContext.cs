@@ -1,0 +1,19 @@
+﻿using System.Reflection;
+using Core.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace Infrastructure.Persistence.Context;
+
+public class NexoContext : DbContext
+{
+    public NexoContext(DbContextOptions<NexoContext> options) : base(options) { }
+
+    public DbSet<ProfessionalProfile> ProfessionalProfiles { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+    }
+}

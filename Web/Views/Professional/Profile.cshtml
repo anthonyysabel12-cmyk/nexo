@@ -1,0 +1,76 @@
+﻿@using Core.Domain.Enums
+@model Core.Application.ViewModels.Professional.ProfessionalProfileViewModel
+
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<h2>My Profile</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <p><strong>@TempData["SuccessMessage"]</strong></p>
+}
+
+<div asp-validation-summary="ModelOnly"></div>
+
+<h3>Account Information</h3>
+<div>
+    <label asp-for="FullName"></label><br />
+    <input asp-for="FullName" readonly />
+</div>
+<br />
+<div>
+    <label asp-for="Email"></label><br />
+    <input asp-for="Email" readonly />
+</div>
+<br />
+<div>
+    <label asp-for="PhoneNumber"></label><br />
+    <input asp-for="PhoneNumber" readonly />
+</div>
+
+<hr />
+
+<h3>Professional Details</h3>
+<form asp-controller="Professional" asp-action="Profile" method="post">
+    <input type="hidden" asp-for="UserId" />
+
+    <div>
+        <label asp-for="Specialty"></label><br />
+        <select asp-for="Specialty" asp-items="Html.GetEnumSelectList<Specialty>()"></select><br />
+        <span asp-validation-for="Specialty"></span>
+    </div>
+    <br />
+
+    <div>
+        <label asp-for="Location"></label><br />
+        <input asp-for="Location" /><br />
+        <span asp-validation-for="Location"></span>
+    </div>
+    <br />
+
+    <div>
+        <label asp-for="Description"></label> (<span id="descCount">0</span> / 1024)<br />
+        <textarea asp-for="Description" id="descriptionInput" rows="5" cols="50" maxlength="1024"></textarea><br />
+        <span asp-validation-for="Description"></span>
+    </div>
+    <br />
+
+    <button type="submit">Save Changes</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const textarea = document.getElementById('descriptionInput');
+            const counter = document.getElementById('descCount');
+            if (textarea && counter) {
+                const updateCount = () => counter.textContent = textarea.value.length;
+                textarea.addEventListener('input', updateCount);
+                updateCount();
+            }
+        })();
+    </script>
+}
