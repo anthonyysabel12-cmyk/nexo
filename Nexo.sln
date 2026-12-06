@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.Application", "Core.Ap
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.Domain", "Core.Domain\Core.Domain.csproj", "{05947B3F-8DD3-41AE-A15F-62325D2137F7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure.Persistence", "Infrastructure.Persistence\Infrastructure.Persistence.csproj", "{7F59B68D-77D7-457B-AAB8-75AB6FBB39D8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -37,6 +39,10 @@ Global
 		{05947B3F-8DD3-41AE-A15F-62325D2137F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{05947B3F-8DD3-41AE-A15F-62325D2137F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{05947B3F-8DD3-41AE-A15F-62325D2137F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F59B68D-77D7-457B-AAB8-75AB6FBB39D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F59B68D-77D7-457B-AAB8-75AB6FBB39D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F59B68D-77D7-457B-AAB8-75AB6FBB39D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F59B68D-77D7-457B-AAB8-75AB6FBB39D8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -45,6 +51,7 @@ Global
 		{A87BBEC7-53C4-45A1-A129-1B55B0280F18} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{5868E8CF-7866-4F8E-8887-F0FCC4014896} = {14AD026C-50C1-4F5B-ACC2-2D4108B07493}
 		{05947B3F-8DD3-41AE-A15F-62325D2137F7} = {14AD026C-50C1-4F5B-ACC2-2D4108B07493}
+		{7F59B68D-77D7-457B-AAB8-75AB6FBB39D8} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9CA994F7-C852-4B19-80C0-EDFF5BFF677E}
