@@ -1,4 +1,19 @@
-﻿@page
-@model Web.Views.Client.IndexModel
-@{
+﻿@{
+    ViewData["Title"] = "Panel del Cliente";
 }
+
+<div class="container mt-4">
+    <div class="p-4 bg-light rounded-3 border">
+        <h2>Bienvenido a Nexo</h2>
+        <p class="lead">Encuentra profesionales verificados y agenda tus servicios de forma rápida y segura.</p>
+        <hr />
+        <div class="d-flex gap-2">
+            <a asp-controller="ServiceRequest" asp-action="Create" class="btn btn-primary">
+                Solicitar y Agendar Servicio
+            </a>
+            <a asp-controller="ServiceRequest" asp-action="Index" class="btn btn-outline-secondary">
+                Ver Mis Solicitudes
+            </a>
+        </div>
+    </div>
+</div>
