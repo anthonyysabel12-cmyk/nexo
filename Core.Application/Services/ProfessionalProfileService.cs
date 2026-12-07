@@ -125,5 +125,34 @@ namespace Core.Application.Services
 
             return result;
         }
+
+        public async Task<List<ProfessionalSummaryDto>> GetAllSummariesAsync()
+        {
+            var profiles = await _profileRepository.GetAllAsync();
+            var summaries = new List<ProfessionalSummaryDto>();
+
+            foreach (var profile in profiles)
+            {
+                var user = await _accountService.GetUserById(profile.UserId);
+                if (user == null) continue;
+
+                var description = profile.Description ?? string.Empty;
+                var shortDescription = description.Length > 140
+                    ? description[..140].TrimEnd() + "..."
+                    : description;
+
+                summaries.Add(new ProfessionalSummaryDto
+                {
+                    Id = profile.Id,
+                    UserId = profile.UserId,
+                    FullName = $"{user.Name} {user.LastName}".Trim(),
+                    Specialty = profile.Specialty,
+                    Location = string.IsNullOrWhiteSpace(profile.Location) ? "Ubicación no especificada" : profile.Location,
+                    ShortDescription = string.IsNullOrWhiteSpace(shortDescription) ? "Sin descripción disponible." : shortDescription
+                });
+            }
+
+            return summaries;
+        }
     }
 }
